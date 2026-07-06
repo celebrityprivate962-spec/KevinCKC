@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meet Kevin Creekman – One-on-One Experience</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Meet Kevin Creekman – Exclusive One-on-One Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,12 +15,12 @@
         }
 
         :root {
-            --gold: #C9A961;
-            --gold-light: #E5D4A8;
             --black: #0a0a0a;
-            --dark: #1a1a1a;
             --white: #ffffff;
-            --gray: #888888;
+            --gold: #c9a962;
+            --gold-light: #e5d5a5;
+            --gray: #f5f5f5;
+            --dark-gray: #1a1a1a;
         }
 
         html {
@@ -27,9 +29,15 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--black);
-            color: var(--white);
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
         }
 
         /* Navigation */
@@ -37,45 +45,38 @@
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 1.5rem 5%;
-            background: rgba(10, 10, 10, 0.95);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            padding: 1.5rem 5%;
             transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
 
         nav.scrolled {
             padding: 1rem 5%;
-            box-shadow: 0 2px 20px rgba(201, 169, 97, 0.1);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
         }
 
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
+        nav ul {
             list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
         }
 
-        .nav-links a {
-            color: var(--white);
+        nav a {
+            color: var(--black);
             text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 400;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
             transition: color 0.3s ease;
             position: relative;
         }
 
-        .nav-links a::after {
+        nav a::after {
             content: '';
             position: absolute;
             bottom: -5px;
@@ -86,114 +87,454 @@
             transition: width 0.3s ease;
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
+        nav a:hover {
+            color: var(--gold);
         }
 
-        .nav-links a:hover {
-            color: var(--gold);
+        nav a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 120px 5% 80px;
+            background: linear-gradient(135deg, var(--gray) 0%, var(--white) 100%);
             position: relative;
             overflow: hidden;
         }
 
-        .hero-bg {
+        .hero::before {
+            content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('kevin.jpeg') center/cover no-repeat;
-            filter: brightness(0.4);
-            transform: scale(1.1);
-            animation: slowZoom 20s ease-in-out infinite alternate;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
         }
 
-        @keyframes slowZoom {
-            from { transform: scale(1.1); }
-            to { transform: scale(1.2); }
+        .hero-container {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
         }
 
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            animation: fadeInLeft 1s ease forwards;
+        }
+
+        .hero-image img {
             width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.3) 100%);
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--gold);
+            border-radius: 5px;
+            z-index: -1;
         }
 
         .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            padding: 0 2rem;
-            max-width: 900px;
-        }
-
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 900;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
             opacity: 0;
-            animation: fadeInUp 1s ease forwards 0.3s;
+            animation: fadeInRight 1s ease 0.3s forwards;
         }
 
-        .hero-content h1 span {
-            color: var(--gold);
-        }
-
-        .hero-tagline {
-            font-size: clamp(1rem, 2vw, 1.3rem);
-            font-weight: 300;
-            color: var(--gold-light);
+        .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--white);
+            padding: 8px 24px;
+            font-size: 0.75rem;
+            font-weight: 600;
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 2rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 0.6s;
+            margin-bottom: 30px;
+            border-radius: 2px;
         }
 
-        .hero-subtitle {
-            font-size: 1.1rem;
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto 3rem;
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--black);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: #666;
+            font-weight: 300;
+            margin-bottom: 40px;
             line-height: 1.6;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 0.9s;
         }
 
         .cta-button {
             display: inline-block;
-            padding: 1rem 3rem;
-            background: transparent;
-            border: 2px solid var(--gold);
-            color: var(--gold);
+            background: var(--black);
+            color: var(--white);
+            padding: 18px 45px;
             text-decoration: none;
-            font-size: 1rem;
-            font-weight: 600;
+            font-weight: 500;
+            font-size: 0.85rem;
             letter-spacing: 2px;
             text-transform: uppercase;
-            transition: all 0.4s ease;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 1.2s;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
         }
 
         .cta-button:hover {
-            background: var(--gold);
+            background: transparent;
             color: var(--black);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button.gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+        }
+
+        .cta-button.gold:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .about-text .highlight {
+            border-left: 3px solid var(--gold);
+            padding-left: 30px;
+            margin: 40px 0;
+            font-style: italic;
+            color: var(--black);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .features {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .features li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--gray);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 50px 40px;
+            text-align: center;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .step:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 auto 25px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="0.5" fill="%23c9a962" opacity="0.3"/></svg>');
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section h2 span {
+            color: var(--gold);
+        }
+
+        .cta-section > .container > p {
+            font-size: 1.2rem;
+            color: #999;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 20px 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-light);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+            padding: 50px 5%;
+            border-top: 1px solid rgba(201, 169, 98, 0.3);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        footer .gold-text {
+            color: var(--gold);
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         @keyframes fadeInUp {
@@ -207,181 +548,265 @@
             }
         }
 
-        /* Section Styles */
-        section {
-            padding: 6rem 5%;
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
         }
 
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            text-align: center;
-            margin-bottom: 1rem;
-            color: var(--white);
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .section-subtitle {
-            text-align: center;
-            color: var(--gold);
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 4rem;
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image::before {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            nav ul {
+                gap: 2rem;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
         }
 
-        /* About Section */
-        .about {
-            background: var(--dark);
-        }
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
 
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
+            .tagline {
+                font-size: 1rem;
+            }
 
-        .about-content p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--gray);
-            margin-bottom: 2rem;
-        }
+            .section-header h2 {
+                font-size: 2rem;
+            }
 
-        .about-highlight {
-            display: inline-block;
-            padding: 1.5rem 2rem;
-            border: 1px solid var(--gold);
-            margin-top: 2rem;
-            font-style: italic;
-            color: var(--gold-light);
-        }
+            .cta-section h2 {
+                font-size: 2rem;
+            }
 
-        /* How It Works Section */
-        .how-it-works {
-            background: var(--black);
-        }
+            nav ul {
+                gap: 1.5rem;
+            }
 
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto;
+            nav a {
+                font-size: 0.75rem;
+            }
         }
+    </style>
+</head>
+<body>
 
-        .step {
-            text-align: center;
-            padding: 3rem 2rem;
-            background: var(--dark);
-            border: 1px solid rgba(201, 169, 97, 0.2);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Reserve</a></li>
+        </ul>
+    </nav>
 
-        .step::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--gold);
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-        }
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-image">
+                <img src="kevin.jpeg" alt="Kevin Creekman">
+            </div>
+            <div class="hero-content">
+                <div class="badge">Exclusive Access</div>
+                <h1>Meet <span>Kevin Creekman</span> – One-on-One Experience</h1>
+                <p class="tagline">An intimate, exclusive opportunity to connect with one of social media's most influential creators. Limited availability for this extraordinary personal encounter.</p>
+                <a href="#contact" class="cta-button">Reserve Your Spot</a>
+            </div>
+        </div>
+    </section>
 
-        .step:hover::before {
-            transform: scaleX(1);
-        }
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>About This Experience</h2>
+                <div class="divider"></div>
+                <p>Discover what makes this meet-and-greet truly exceptional</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>Kevin Creekman has captivated millions with his authentic personality, creative content, and genuine connection with his audience. From viral videos to brand collaborations, Kevin has established himself as a leading voice in digital entertainment.</p>
+                    
+                    <div class="highlight">
+                        "This isn't just a photo opportunity—it's a chance to have a real conversation, share stories, and create a memory that goes beyond the screen."
+                    </div>
 
-        .step:hover {
-            transform: translateY(-10px);
-            border-color: var(--gold);
-            box-shadow: 0 20px 40px rgba(201, 169, 97, 0.1);
-        }
+                    <p>This exclusive one-on-one experience offers you unprecedented access to Kevin in a private, relaxed setting. Whether you're a longtime follower or simply appreciate authentic content creation, this is your opportunity to connect on a personal level.</p>
 
-        .step-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
+                    <ul class="features">
+                        <li>Private 30-minute session with Kevin</li>
+                        <li>Professional photo opportunity</li>
+                        <li>Personalized autograph</li>
+                        <li>Exclusive behind-the-scenes conversation</li>
+                        <li>VIP hospitality and concierge service</li>
+                    </ul>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="kevin.jpeg" alt="Kevin Creekman Experience">
+                </div>
+            </div>
+        </div>
+    </section>
 
-        .step h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--white);
-        }
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>How It Works</h2>
+                <div class="divider"></div>
+                <p>Three simple steps to your exclusive experience</p>
+            </div>
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Book Your Spot</h3>
+                    <p>Submit your interest through our secure reservation form. Due to extremely limited availability, we encourage early booking to secure your preferred date.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Schedule Your Session</h3>
+                    <p>Our VIP coordination team will contact you within 48 hours to confirm your date, time, and provide all necessary details for your visit.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Meet Kevin</h3>
+                    <p>Arrive at our exclusive venue and enjoy your private, one-on-one experience with Kevin Creekman. This is your moment—make it unforgettable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        .step p {
-            color: var(--gray);
-            line-height: 1.6;
-        }
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Reserve Your <span>Experience</span></h2>
+            <p>Fill out the form below to express your interest. Our team will contact you shortly with availability and pricing information.</p>
+            
+            <div class="form-container fade-in">
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number *" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Tell us why you'd like to meet Kevin Creekman (optional)"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Interest</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--dark) 0%, var(--black) 100%);
-            text-align: center;
-        }
+    <!-- Footer -->
+    <footer>
+        <p>Note: <span class="gold-text">Contact the management team</span> for further information</p>
+        <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.7;">© 2026 Kevin Creekman Meet & Greet. All rights reserved.</p>
+    </footer>
 
-        .cta-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
 
-        .cta-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 1.5rem;
-        }
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-        .cta-section p {
-            color: var(--gray);
-            margin-bottom: 3rem;
-            font-size: 1.1rem;
-        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
 
-        .cta-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
 
-        .cta-form input,
-        .cta-form textarea {
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(201, 169, 97, 0.3);
-            color: var(--white);
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
+        // Form submission
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const successMessage = document.createElement('div');
+            successMessage.style.cssText = `
+                background: #c9a962;
+                color: #0a0a0a;
+                padding: 30px;
+                border-radius: 3px;
+                text-align: center;
+                font-weight: 500;
+                margin-top: 20px;
+                animation: fadeInUp 0.5s ease;
+            `;
+            successMessage.innerHTML = '<strong style="font-size: 1.2rem; display: block; margin-bottom: 10px;">Thank You!</strong>Your interest has been received. Our team will contact you within 48 hours with next steps.';
+            
+            this.innerHTML = '';
+            this.appendChild(successMessage);
+        });
 
-        .cta-form input:focus,
-        .cta-form textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .cta-form input::placeholder,
-        .cta-form textarea::placeholder {
-            color: var(--gray);
-        }
-
-        .cta-form textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .submit-btn {
-            padding: 1.2rem 3rem;
-            background: var(--gold);
-            border: none;
-            color: var(--black);
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: 2px;
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
